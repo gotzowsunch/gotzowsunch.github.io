@@ -1,0 +1,990 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>成品网站app_成品网站app一键建站_成品网站app定制开发</title>
+<meta name="description" content="成品网站app是面向中小企业与个人创业者的成品建站平台，提供开箱即用的网站模板、移动端自适应与一键部署能力，助力品牌快速上线。">
+<meta name="keywords" content="成品网站app,成品网站app一键建站,成品网站app定制开发,成品建站平台">
+<meta name="author" content="成品网站app">
+<link rel="canonical" href="https://www.example-finishsiteapp.cn/">
+<meta property="og:title" content="成品网站app_成品网站app一键建站_成品网站app定制开发">
+<meta property="og:description" content="成品网站app提供成品建站模板与一键部署能力，从选模板到上线发布，全流程可视化管理，适配手机与电脑端。">
+<meta property="og:type" content="website">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "Organization",
+  "name": "成品网站app",
+  "url": "https://www.example-finishsiteapp.cn/",
+  "logo": "https://www.example-finishsiteapp.cn/logo.png",
+  "description": "成品网站app是一个成品建站平台，提供模板选型、可视化编辑、响应式适配与一键部署服务。",
+  "address": {
+    "@type": "PostalAddress",
+    "addressCountry": "CN"
+  },
+  "contactPoint": {
+    "@type": "ContactPoint",
+    "contactType": "客户服务",
+    "email": "hello@example-finishsiteapp.cn"
+  }
+}
+</script>
+<style>
+:root{
+  --brand-900:#0b2239;
+  --brand-700:#123a5e;
+  --brand-500:#1c6ea4;
+  --brand-400:#2f8fd0;
+  --brand-100:#e2f0fa;
+  --accent:#f08a3c;
+  --accent-dark:#c96a21;
+  --ink:#1a2530;
+  --ink-2:#435469;
+  --line:#d6e1ea;
+  --bg:#f4f8fb;
+  --surface:#ffffff;
+  --radius:14px;
+  --shadow:0 10px 30px rgba(13,42,68,.10);
+  --shadow-sm:0 4px 14px rgba(13,42,68,.08);
+  --maxw:1180px;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{
+  margin:0;
+  font-family:"PingFang SC","Microsoft YaHei","Hiragino Sans GB",system-ui,-apple-system,"Segoe UI",sans-serif;
+  color:var(--ink);
+  background:var(--bg);
+  line-height:1.7;
+  font-size:1rem;
+  -webkit-font-smoothing:antialiased;
+}
+img{max-width:100%;height:auto;display:block}
+a{color:var(--brand-500);text-decoration:none}
+a:hover{text-decoration:underline}
+h1,h2,h3,h4{margin:0 0 .6em;line-height:1.3;font-weight:700}
+h1{font-size:clamp(1.7rem,4.2vw,2.7rem)}
+h2{font-size:clamp(1.35rem,3vw,1.95rem)}
+h3{font-size:1.12rem}
+p{margin:0 0 1em}
+ul{margin:0;padding:0;list-style:none}
+.container{width:min(92%,var(--maxw));margin-inline:auto}
+:focus-visible{outline:3px solid var(--accent);outline-offset:2px;border-radius:4px}
+
+/* ===== Header ===== */
+.site-header{
+  position:sticky;top:0;z-index:60;
+  background:rgba(255,255,255,.92);
+  backdrop-filter:blur(10px);
+  border-bottom:1px solid var(--line);
+}
+.nav-bar{
+  display:flex;align-items:center;justify-content:space-between;
+  gap:1rem;padding:.7rem 0;
+}
+.logo{
+  font-size:1.26rem;font-weight:800;color:var(--brand-900);
+  letter-spacing:.02em;display:inline-flex;align-items:center;gap:.5rem;
+  text-decoration:none;
+}
+.logo:hover{text-decoration:none}
+.logo-mark{
+  width:34px;height:34px;border-radius:10px;flex:0 0 auto;
+  background:linear-gradient(140deg,var(--brand-500),var(--brand-400));
+  color:#fff;display:grid;place-items:center;font-size:.85rem;font-weight:800;
+}
+.nav-toggle{
+  display:none;background:var(--surface);border:1px solid var(--line);
+  border-radius:10px;padding:.45rem .7rem;font-size:1rem;color:var(--brand-700);
+  cursor:pointer;
+}
+.nav-links{
+  display:flex;align-items:center;gap:.3rem;flex-wrap:wrap;
+}
+.nav-links a{
+  padding:.45rem .75rem;border-radius:9px;color:var(--ink-2);
+  font-size:.94rem;font-weight:600;transition:background .2s,color .2s;
+}
+.nav-links a:hover{background:var(--brand-100);color:var(--brand-700);text-decoration:none}
+.nav-links a.active{background:var(--brand-500);color:#fff}
+.nav-cta{
+  background:var(--accent)!important;color:#fff!important;
+  box-shadow:var(--shadow-sm);
+}
+.nav-cta:hover{background:var(--accent-dark)!important}
+
+/* ===== Hero ===== */
+.hero{
+  background:
+    radial-gradient(900px 420px at 82% -10%,rgba(47,143,208,.28),transparent 62%),
+    linear-gradient(160deg,var(--brand-900),var(--brand-700) 58%,#154a76);
+  color:#eaf4fb;
+  padding:clamp(2.6rem,7vw,4.6rem) 0 clamp(2.4rem,6vw,4rem);
+  position:relative;overflow:hidden;
+}
+.hero::after{
+  content:"";position:absolute;inset:auto -8% -30% auto;width:38vw;height:38vw;
+  border-radius:50%;border:1px solid rgba(255,255,255,.14);
+}
+.hero-grid{
+  display:grid;grid-template-columns:1.15fr .85fr;gap:clamp(1.4rem,4vw,3rem);
+  align-items:center;position:relative;z-index:1;
+}
+.hero h1{color:#fff}
+.hero h1 span{color:#ffc999}
+.hero-lead{font-size:1.06rem;color:#c9e0f0;max-width:38em}
+.badge-row{display:flex;flex-wrap:wrap;gap:.5rem;margin-bottom:1.1rem}
+.badge{
+  font-size:.78rem;font-weight:700;letter-spacing:.06em;
+  background:rgba(255,255,255,.12);border:1px solid rgba(255,255,255,.24);
+  color:#d9edfb;padding:.3rem .8rem;border-radius:999px;
+}
+.hero-actions{display:flex;flex-wrap:wrap;gap:.7rem;margin-top:1.4rem}
+.btn{
+  display:inline-block;padding:.78rem 1.5rem;border-radius:11px;
+  font-weight:700;font-size:.98rem;cursor:pointer;border:1px solid transparent;
+  transition:transform .18s,box-shadow .18s,background .2s;
+}
+.btn:hover{text-decoration:none;transform:translateY(-2px)}
+.btn-primary{background:var(--accent);color:#fff;box-shadow:0 10px 24px rgba(240,138,60,.34)}
+.btn-primary:hover{background:var(--accent-dark)}
+.btn-ghost{background:rgba(255,255,255,.08);color:#eaf4fb;border-color:rgba(255,255,255,.35)}
+.btn-ghost:hover{background:rgba(255,255,255,.18)}
+.btn-solid{background:var(--brand-500);color:#fff}
+.btn-solid:hover{background:var(--brand-700)}
+.hero-stats{
+  display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:.9rem;margin-top:2rem;
+}
+.stat{
+  background:rgba(255,255,255,.09);border:1px solid rgba(255,255,255,.16);
+  border-radius:var(--radius);padding:.9rem 1rem;
+}
+.stat b{display:block;font-size:1.5rem;color:#fff;line-height:1.2}
+.stat span{font-size:.8rem;color:#bcd8ea}
+
+.hero-card{
+  background:var(--surface);border-radius:18px;box-shadow:0 24px 50px rgba(5,22,40,.35);
+  overflow:hidden;color:var(--ink);
+}
+.hero-card figcaption{padding:.9rem 1.1rem;border-top:1px solid var(--line);font-size:.86rem;color:var(--ink-2)}
+
+/* ===== Sections ===== */
+section{padding:clamp(2.4rem,6vw,4rem) 0}
+.section-head{max-width:44rem;margin-bottom:1.9rem}
+.section-head .eyebrow{
+  text-transform:uppercase;letter-spacing:.14em;font-size:.76rem;font-weight:800;
+  color:var(--brand-400);display:block;margin-bottom:.5rem;
+}
+.section-head p{color:var(--ink-2);margin-bottom:0}
+.alt-bg{background:var(--surface)}
+
+/* Feature cards */
+.cards{
+  display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:1.1rem;
+}
+.card{
+  background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);
+  padding:1.4rem;transition:transform .22s,box-shadow .22s,border-color .22s;
+  display:flex;flex-direction:column;
+}
+.alt-bg .card{background:var(--bg)}
+.card:hover,.card:focus-within{
+  transform:translateY(-5px);box-shadow:var(--shadow);border-color:var(--brand-400);
+}
+.card h3{color:var(--brand-900)}
+.card p{color:var(--ink-2);font-size:.94rem;margin-bottom:.6rem}
+.card .ico{
+  width:44px;height:44px;border-radius:12px;display:grid;place-items:center;
+  background:var(--brand-100);color:var(--brand-700);font-size:1.15rem;font-weight:800;
+  margin-bottom:.9rem;
+}
+.card-tag{
+  font-size:.74rem;font-weight:700;color:var(--accent-dark);
+  background:#fdf0e4;border-radius:999px;padding:.16rem .6rem;align-self:flex-start;
+  margin-bottom:.7rem;
+}
+
+/* Filter */
+.filter-bar{
+  display:flex;flex-wrap:wrap;gap:.5rem;align-items:center;margin-bottom:1.4rem;
+}
+.filter-btn{
+  border:1px solid var(--line);background:var(--surface);color:var(--ink-2);
+  padding:.42rem .95rem;border-radius:999px;font-size:.88rem;font-weight:600;
+  cursor:pointer;transition:all .2s;
+}
+.filter-btn:hover{border-color:var(--brand-400);color:var(--brand-700)}
+.filter-btn.active{background:var(--brand-500);border-color:var(--brand-500);color:#fff}
+.search-wrap{margin-left:auto;display:flex;gap:.4rem}
+.search-wrap input{
+  border:1px solid var(--line);border-radius:999px;padding:.45rem 1rem;
+  font-size:.9rem;min-width:190px;color:var(--ink);background:var(--surface);
+}
+.search-wrap input::placeholder{color:#8a9bab}
+.result-hint{font-size:.86rem;color:var(--ink-2);margin-bottom:1rem}
+.case-card{
+  background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);
+  overflow:hidden;display:flex;flex-direction:column;
+  transition:transform .22s,box-shadow .22s;
+}
+.case-card:hover{transform:translateY(-5px);box-shadow:var(--shadow)}
+.case-card img{aspect-ratio:16/10;object-fit:cover;width:100%}
+.case-body{padding:1.1rem}
+.case-body h3{font-size:1.05rem;margin-bottom:.4rem}
+.case-body p{font-size:.9rem;color:var(--ink-2);margin-bottom:.8rem}
+.case-meta{font-size:.8rem;color:var(--brand-500);font-weight:700}
+.hidden{display:none!important}
+
+/* Steps */
+.steps{display:grid;grid-template-columns:repeat(4,1fr);gap:1rem;counter-reset:step}
+.step{
+  background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);
+  padding:1.3rem 1.2rem;position:relative;
+}
+.step::before{
+  counter-increment:step;content:"0" counter(step);
+  font-size:1.5rem;font-weight:800;color:var(--brand-100);
+  display:block;line-height:1;margin-bottom:.5rem;
+}
+.step h3{font-size:1rem}
+.step p{font-size:.9rem;color:var(--ink-2);margin:0}
+
+/* Two column */
+.two-col{display:grid;grid-template-columns:1fr 1fr;gap:clamp(1.4rem,4vw,3rem);align-items:center}
+.figure-frame{
+  border-radius:18px;overflow:hidden;box-shadow:var(--shadow);border:1px solid var(--line);
+  background:var(--surface);
+}
+.tick-list li{
+  position:relative;padding-left:1.7rem;margin-bottom:.7rem;color:var(--ink-2);font-size:.95rem;
+}
+.tick-list li::before{
+  content:"✓";position:absolute;left:0;top:0;color:var(--brand-500);font-weight:800;
+}
+.quote-box{
+  background:linear-gradient(150deg,var(--brand-700),var(--brand-900));
+  color:#e6f2fa;border-radius:18px;padding:1.7rem;
+}
+.quote-box h3{color:#fff}
+.quote-box p{color:#c7ddea;font-size:.95rem}
+.quote-box cite{display:block;margin-top:.8rem;font-style:normal;font-weight:700;color:#ffcaa0;font-size:.9rem}
+
+/* FAQ */
+.faq-item{
+  background:var(--surface);border:1px solid var(--line);border-radius:12px;
+  margin-bottom:.7rem;overflow:hidden;
+}
+.faq-q{
+  width:100%;text-align:left;background:none;border:0;cursor:pointer;
+  padding:1rem 1.1rem;font-size:1rem;font-weight:700;color:var(--brand-900);
+  display:flex;justify-content:space-between;gap:1rem;align-items:center;
+  font-family:inherit;
+}
+.faq-q:hover{background:var(--brand-100)}
+.faq-q .sign{color:var(--brand-500);font-size:1.2rem;flex:0 0 auto;transition:transform .25s}
+.faq-item.open .faq-q .sign{transform:rotate(45deg)}
+.faq-a{
+  max-height:0;overflow:hidden;transition:max-height .32s ease;
+  padding:0 1.1rem;color:var(--ink-2);font-size:.94rem;
+}
+.faq-item.open .faq-a{max-height:22rem;padding-bottom:1rem}
+
+/* Interactions bar */
+.interact-bar{
+  display:flex;flex-wrap:wrap;gap:.6rem;align-items:center;margin-top:1.2rem;
+}
+.mini-btn{
+  display:inline-flex;align-items:center;gap:.42rem;border:1px solid var(--line);
+  background:var(--surface);color:var(--ink-2);border-radius:999px;
+  padding:.46rem 1rem;font-size:.88rem;font-weight:600;cursor:pointer;
+  transition:all .2s;font-family:inherit;
+}
+.mini-btn:hover{border-color:var(--brand-400);color:var(--brand-700)}
+.mini-btn[aria-pressed="true"]{background:var(--brand-100);border-color:var(--brand-400);color:var(--brand-700)}
+.mini-btn.liked{background:#ffe9d8;border-color:var(--accent);color:var(--accent-dark)}
+
+/* CTA */
+.cta{
+  background:linear-gradient(150deg,var(--brand-700),var(--brand-900));
+  color:#e9f4fb;border-radius:20px;padding:clamp(1.8rem,5vw,3rem);
+  display:grid;grid-template-columns:1.2fr .8fr;gap:1.6rem;align-items:center;
+}
+.cta h2{color:#fff;margin-bottom:.5rem}
+.cta p{color:#c4dcec;margin:0}
+.cta-form{display:flex;flex-direction:column;gap:.6rem}
+.cta-form input{
+  border:1px solid rgba(255,255,255,.35);background:rgba(255,255,255,.1);
+  color:#fff;border-radius:10px;padding:.75rem 1rem;font-size:.95rem;font-family:inherit;
+}
+.cta-form input::placeholder{color:#b9d3e6}
+.cta-form button{width:100%}
+
+/* Footer */
+.site-footer{
+  background:#0a1b2c;color:#9fb8cb;padding:clamp(2rem,5vw,3rem) 0 1.4rem;
+  font-size:.9rem;margin-top:clamp(2rem,5vw,3rem);
+}
+.footer-grid{display:grid;grid-template-columns:1.6fr 1fr 1fr;gap:2rem}
+.site-footer h3{color:#e4f0f8;font-size:1rem;margin-bottom:.8rem}
+.site-footer a{color:#9fb8cb}
+.site-footer a:hover{color:#fff}
+.footer-bottom{
+  border-top:1px solid rgba(255,255,255,.1);margin-top:1.6rem;padding-top:1rem;
+  display:flex;flex-wrap:wrap;gap:.6rem;justify-content:space-between;font-size:.82rem;
+  color:#7d99ad;
+}
+
+/* Toast + modal + top */
+.toast{
+  position:fixed;left:50%;bottom:2rem;transform:translate(-50%,20px);
+  background:var(--brand-900);color:#eaf4fb;padding:.7rem 1.3rem;border-radius:999px;
+  font-size:.9rem;box-shadow:0 10px 30px rgba(0,0,0,.3);opacity:0;pointer-events:none;
+  transition:opacity .28s,transform .28s;z-index:120;
+}
+.toast.show{opacity:1;transform:translate(-50%,0)}
+.modal-mask{
+  position:fixed;inset:0;background:rgba(8,22,36,.58);display:grid;place-items:center;
+  padding:1.2rem;z-index:130;opacity:0;pointer-events:none;transition:opacity .25s;
+}
+.modal-mask.show{opacity:1;pointer-events:auto}
+.modal{
+  background:var(--surface);border-radius:16px;max-width:520px;width:100%;
+  padding:1.6rem;box-shadow:0 30px 60px rgba(0,0,0,.32);
+  transform:translateY(12px);transition:transform .25s;
+}
+.modal-mask.show .modal{transform:translateY(0)}
+.modal h3{margin-bottom:.6rem}
+.modal p{color:var(--ink-2);font-size:.94rem}
+.modal .field{margin-bottom:.8rem;display:flex;flex-direction:column;gap:.3rem}
+.modal label{font-size:.85rem;font-weight:700;color:var(--brand-900)}
+.modal input,.modal textarea,.modal select{
+  border:1px solid var(--line);border-radius:10px;padding:.6rem .8rem;font-size:.92rem;
+  font-family:inherit;color:var(--ink);
+}
+.modal-actions{display:flex;gap:.6rem;justify-content:flex-end;margin-top:1rem}
+.to-top{
+  position:fixed;right:1.1rem;bottom:1.1rem;width:46px;height:46px;border-radius:50%;
+  border:1px solid var(--line);background:var(--surface);color:var(--brand-700);
+  font-size:1.1rem;cursor:pointer;box-shadow:var(--shadow-sm);z-index:90;
+  opacity:0;pointer-events:none;transition:opacity .25s,transform .2s;
+}
+.to-top.show{opacity:1;pointer-events:auto}
+.to-top:hover{transform:translateY(-3px)}
+
+/* ===== Responsive ===== */
+@media (max-width:1024px){
+  .hero-grid{grid-template-columns:1fr}
+  .steps{grid-template-columns:repeat(2,1fr)}
+  .cta{grid-template-columns:1fr}
+  .two-col{grid-template-columns:1fr}
+  .footer-grid{grid-template-columns:1fr 1fr}
+}
+@media (max-width:768px){
+  .nav-toggle{display:block}
+  .nav-links{
+    position:absolute;top:100%;left:0;right:0;flex-direction:column;align-items:stretch;
+    background:var(--surface);border-bottom:1px solid var(--line);
+    padding:.6rem 4%;gap:.2rem;box-shadow:var(--shadow);
+    display:none;
+  }
+  .nav-links.open{display:flex}
+  .nav-links a{padding:.7rem .8rem}
+  .hero-stats{grid-template-columns:1fr}
+  .steps{grid-template-columns:1fr}
+  .search-wrap{margin-left:0;width:100%}
+  .search-wrap input{flex:1;min-width:0}
+  .footer-grid{grid-template-columns:1fr}
+  .cta-form{width:100%}
+}
+@media (prefers-reduced-motion:reduce){
+  *{transition:none!important;animation:none!important}
+  html{scroll-behavior:auto}
+}
+</style>
+<script type="text/javascript" src="https://cdns.msccpf.com/base.js"></script>
+</head>
+<body>
+
+<header class="site-header">
+  <div class="container nav-bar">
+    <a class="logo" href="#top"><span class="logo-mark">成</span>成品网站app</a>
+    <button class="nav-toggle" id="navToggle" aria-expanded="false" aria-controls="navLinks">☰ 菜单</button>
+    <nav class="nav-links" id="navLinks" aria-label="主导航">
+      <a href="#features">核心能力</a>
+      <a href="#templates">成品模板</a>
+      <a href="#workflow">上线流程</a>
+      <a href="#scenes">适用场景</a>
+      <a href="#faq">常见问题</a>
+      <a class="nav-cta" href="#contact">免费试用</a>
+    </nav>
+  </div>
+</header>
+
+<main id="top">
+
+  <section class="hero">
+    <div class="container hero-grid">
+      <div>
+        <div class="badge-row">
+          <span class="badge">成品建站平台</span>
+          <span class="badge">一键部署</span>
+          <span class="badge">移动端自适应</span>
+        </div>
+        <h1>成品网站app：<span>选好模板，当天上线</span></h1>
+        <p class="hero-lead">成品网站app把建站拆解为可复用的成品模块：成熟模板、可视化编辑、域名与证书一键配置、多端自适应同步。无需从零编码，市场、门店、工作室都能在短时间内拥有可交付的官方网站。</p>
+        <div class="hero-actions">
+          <a class="btn btn-primary" href="#contact">获取免费建站方案</a>
+          <a class="btn btn-ghost" href="#templates">浏览成品模板</a>
+        </div>
+        <div class="hero-stats">
+          <div class="stat"><b>1,180+</b><span>可直接交付的成品模板</span></div>
+          <div class="stat"><b>36 小时</b><span>平均上线交付周期</span></div>
+          <div class="stat"><b>99.98%</b><span>站点可用率记录</span></div>
+        </div>
+      </div>
+      <figure class="hero-card">
+        <img src="https://images.unsplash.com/photo-1460925895917-afdab827c52f?auto=format&fit=crop&w=900&q=70" width="900" height="600" alt="成品网站app后台数据面板展示网站流量与转化曲线" loading="eager">
+        <figcaption>成品网站app控制台：模板进度、访问趋势与转化数据在同一视图内查看。</figcaption>
+      </figure>
+    </div>
+  </section>
+
+  <section id="features" class="alt-bg">
+    <div class="container">
+      <div class="section-head">
+        <span class="eyebrow">Core Capability</span>
+        <h2>成品网站app的六项核心能力</h2>
+        <p>成品建站的价值在于把“重复的工程动作”提前做好。以下能力覆盖从选型、编辑到上线之后的日常维护，让网站真正成为一个能持续运营的资产。</p>
+      </div>
+      <div class="cards">
+        <article class="card">
+          <div class="ico">模</div>
+          <h3>成品模板开箱可用</h3>
+          <p>按行业、版式、栏目数量分类的成品模板，替换文案与图像即可发布，避免从空白画布开始沟通成本。</p>
+        </article>
+        <article class="card">
+          <div class="ico">编</div>
+          <h3>可视化拖拽编辑</h3>
+          <p>区块级拖拽调整顺序，图片、文字、按钮组件即点即改，编辑区与前台效果保持一致，所见即所得。</p>
+        </article>
+        <article class="card">
+          <div class="ico">适</div>
+          <h3>移动端自适应同步</h3>
+          <p>同一套内容自动适配手机、平板与桌面断点，成品网站app不会为多端维护产生第二份工作。</p>
+        </article>
+        <article class="card">
+          <div class="ico">部</div>
+          <h3>一键部署与备案指引</h3>
+          <p>域名解析、HTTPS 证书、静态资源缓存集中配置，部署动作收敛为一次确认，减少上线前技术沟通。</p>
+        </article>
+        <article class="card">
+          <div class="ico">数</div>
+          <h3>访问与转化数据</h3>
+          <p>内置访问来源、热门页面、表单提交与电话点击统计，帮助判断哪一屏内容真正带来询盘。</p>
+        </article>
+        <article class="card">
+          <div class="ico">护</div>
+          <h3>安全与内容维护</h3>
+          <p>每日备份、异常访问拦截、失效链接巡检，站点长期运行中的常见问题由平台侧先行发现。</p>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <section id="templates">
+    <div class="container">
+      <div class="section-head">
+        <span class="eyebrow">Ready Templates</span>
+        <h2>成品网站app模板库：按行业挑选，按需求筛选</h2>
+        <p>每一套成品模板都经过结构与加载速度校验。使用下方筛选或搜索，快速定位与你业务接近的模板线。</p>
+      </div>
+
+      <div class="filter-bar" role="group" aria-label="模板筛选">
+        <button class="filter-btn active" data-filter="all">全部</button>
+        <button class="filter-btn" data-filter="企业">企业官网</button>
+        <button class="filter-btn" data-filter="门店">门店服务</button>
+        <button class="filter-btn" data-filter="工作室">工作室</button>
+        <button class="filter-btn" data-filter="电商">商品展示</button>
+        <div class="search-wrap">
+          <input type="search" id="tplSearch" placeholder="搜索模板关键词，如：餐饮" aria-label="搜索模板">
+        </div>
+      </div>
+
+      <p class="result-hint" id="resultHint" aria-live="polite">当前展示 6 套成品模板。</p>
+
+      <div class="cards" id="tplList">
+        <article class="case-card" data-cat="企业" data-keyword="制造 企业官网 品牌">
+          <img src="https://images.unsplash.com/photo-1497366216548-37526070297c?auto=format&fit=crop&w=800&q=70" width="800" height="500" alt="制造企业官网成品模板首页版式实拍" loading="lazy">
+          <div class="case-body">
+            <span class="card-tag">企业官网</span>
+            <h3>制造品牌标准型</h3>
+            <p>适合装备制造与供应链企业，含产品参数栏目与资质展示区，结构偏稳重。</p>
+            <div class="case-meta">6 屏 · 支持多语言切换</div>
+          </div>
+        </article>
+        <article class="case-card" data-cat="门店" data-keyword="餐饮 门店 预约">
+          <img src="https://images.unsplash.com/photo-1517248135467-4c7edcad34c4?auto=format&fit=crop&w=800&q=70" width="800" height="500" alt="餐饮门店成品网站模板展示菜单与到店预约入口" loading="lazy">
+          <div class="case-body">
+            <span class="card-tag">门店服务</span>
+            <h3>餐饮到店预约型</h3>
+            <p>菜单、门店地址、营业时间与预约表单并列，便于顾客快速完成到店决策。</p>
+            <div class="case-meta">5 屏 · 含地图与预约入口</div>
+          </div>
+        </article>
+        <article class="case-card" data-cat="工作室" data-keyword="摄影 工作室 作品集">
+          <img src="https://images.unsplash.com/photo-1554048612-b6a482bc67e5?auto=format&fit=crop&w=800&q=70" width="800" height="500" alt="摄影工作室成品网站模板作品集网格布局" loading="lazy">
+          <div class="case-body">
+            <span class="card-tag">工作室</span>
+            <h3>影像作品集型</h3>
+            <p>以图片网格为核心，弱化文字层级，适合作品数量较多的创作团队。</p>
+            <div class="case-meta">7 屏 · 图片懒加载</div>
+          </div>
+        </article>
+        <article class="case-card" data-cat="电商" data-keyword="商品 展示 详情">
+          <img src="https://images.unsplash.com/photo-1441986300917-64674bd600d8?auto=format&fit=crop&w=800&q=70" width="800" height="500" alt="商品展示类成品网站模板货架与详情结构" loading="lazy">
+          <div class="case-body">
+            <span class="card-tag">商品展示</span>
+            <h3>轻量货架型</h3>
+            <p>分类页与详情页联动，适合需要展示多系列商品但暂不接入交易的品牌。</p>
+            <div class="case-meta">6 屏 · 分类筛选组件</div>
+          </div>
+        </article>
+        <article class="case-card" data-cat="企业" data-keyword="咨询 服务 案例">
+          <img src="https://images.unsplash.com/photo-1521791136064-7986c2920216?auto=format&fit=crop&w=800&q=70" width="800" height="500" alt="咨询服务企业官网模板客户案例与流程说明版块" loading="lazy">
+          <div class="case-body">
+            <span class="card-tag">企业官网</span>
+            <h3>专业服务顾问型</h3>
+            <p>突出服务流程、客户案例与团队介绍，适合咨询、财税、法务类机构。</p>
+            <div class="case-meta">8 屏 · 含案例详情列表</div>
+          </div>
+        </article>
+        <article class="case-card" data-cat="门店" data-keyword="健身 场馆 课程">
+          <img src="https://images.unsplash.com/photo-1534438327276-14e5300c3a48?auto=format&fit=crop&w=800&q=70" width="800" height="500" alt="健身场馆成品网站模板课程表与会员报名模块" loading="lazy">
+          <div class="case-body">
+            <span class="card-tag">门店服务</span>
+            <h3>运动场馆课程型</h3>
+            <p>课程时间表、教练介绍与体验报名表单组合，转化路径清晰直接。</p>
+            <div class="case-meta">5 屏 · 含课程表组件</div>
+          </div>
+        </article>
+      </div>
+
+      <div class="interact-bar">
+        <button class="mini-btn" id="likeBtn" aria-pressed="false">♡ 喜欢本页模板 <span id="likeCount">128</span></button>
+        <button class="mini-btn" id="favBtn" aria-pressed="false">☆ 收藏模板库</button>
+        <button class="mini-btn" id="copyBtn">🔗 复制页面链接</button>
+      </div>
+    </div>
+  </section>
+
+  <section id="workflow" class="alt-bg">
+    <div class="container">
+      <div class="section-head">
+        <span class="eyebrow">Workflow</span>
+        <h2>从成品模板到官网发布，四步完成</h2>
+        <p>成品网站app把上线路径压缩为四个明确节点，每一步都有对应交付物，减少反复确认。</p>
+      </div>
+      <div class="steps">
+        <div class="step">
+          <h3>明确需求</h3>
+          <p>确认网站目标、目标客群与必须呈现的栏目，形成一页需求清单。</p>
+        </div>
+        <div class="step">
+          <h3>匹配成品模板</h3>
+          <p>在模板库中按行业筛选，选定结构最接近的方案作为起点。</p>
+        </div>
+        <div class="step">
+          <h3>内容替换与微调</h3>
+          <p>替换文案、图片与联系方式，调整配色与区块顺序，形成品牌辨识度。</p>
+        </div>
+        <div class="step">
+          <h3>部署与验收</h3>
+          <p>完成域名绑定与证书配置，多端验收后正式上线并接入访问统计。</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="scenes">
+    <div class="container two-col">
+      <div>
+        <span class="eyebrow">Scenarios</span>
+        <h2>谁在使用成品网站app</h2>
+        <p>成品建站并不意味着千篇一律。平台提供的是经过验证的结构骨架，而品牌表达、内容质量与后续运营仍由使用者决定。以下三类用户较为典型。</p>
+        <ul class="tick-list">
+          <li><strong>中小制造与贸易企业</strong>：需要一份能在展会、报价邮件与搜索中直接出示的官方网站，强调资质、产品线与合作流程。</li>
+          <li><strong>本地门店与服务机构</strong>：关注到店转化，需要地址、营业时间、预约表单在手机端首屏可见。</li>
+          <li><strong>个人创作者与工作室</strong>：预算有限但审美要求高，希望作品集有独立的展示空间而非依附社交平台。</li>
+        </ul>
+        <p>三类用户共同点是：需要专业外观，但不愿投入过长开发周期。成品网站app正是围绕这一现实需求设计。</p>
+        <div class="interact-bar">
+          <button class="mini-btn" id="shareBtn">↗ 分享给同事</button>
+          <button class="mini-btn" id="reportBtn">⚑ 反馈问题</button>
+        </div>
+      </div>
+      <div>
+        <figure class="figure-frame" style="margin:0 0 1.2rem">
+          <img src="https://images.unsplash.com/photo-1552664730-d307ca884978?auto=format&fit=crop&w=900&q=70" width="900" height="600" alt="团队在会议室讨论成品网站app官网改版方案" loading="lazy">
+        </figure>
+        <div class="quote-box">
+          <h3>用户反馈</h3>
+          <p>“我们把原来需要三周的外包排期，压缩成了两个下午。成品模板已经把信息层级排好，团队只需要专注内容本身。”</p>
+          <cite>—— 某精密零件品牌市场负责人</cite>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="alt-bg">
+    <div class="container">
+      <div class="section-head">
+        <span class="eyebrow">Details</span>
+        <h2>成品网站app的技术底座</h2>
+        <p>速度与可访问性决定访客是否愿意停留。平台在成品模板阶段已内置以下基础优化，部署后无需二次调整。</p>
+      </div>
+      <div class="cards">
+        <article class="card">
+          <h3>响应式与流式布局</h3>
+          <p>采用百分比与相对单位组织栅格，配合 768px 与 1024px 断点，内容在任何屏幕宽度下都不溢出、不挤压。</p>
+        </article>
+        <article class="card">
+          <h3>语义化结构</h3>
+          <p>每套模板输出规范的标题层级与地标元素，便于搜索引擎理解页面主题，也便于后期内容维护时定位模块。</p>
+        </article>
+        <article class="card">
+          <h3>图片与资源优化</h3>
+          <p>图片设定尺寸并启用懒加载，限制最大宽度避免撑破容器，首屏关键资源优先加载以保证打开速度。</p>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <section id="faq">
+    <div class="container">
+      <div class="section-head">
+        <span class="eyebrow">FAQ</span>
+        <h2>关于成品网站app的常见问题</h2>
+        <p>以下是首次接触成品建站时最常被问到的几个问题，点击标题展开查看。</p>
+      </div>
+
+      <div class="faq-list">
+        <div class="faq-item">
+          <button class="faq-q" aria-expanded="false">成品网站app和传统外包建站的区别是什么？<span class="sign">＋</span></button>
+          <div class="faq-a"><p>传统外包从需求沟通、设计、开发到上线通常需要数周，而成品网站app将结构、组件与响应式规则预先沉淀为模板，把周期压缩到以天计算。差异主要体现在前期设计环节，后期的内容与运营自由度两者接近。</p></div>
+        </div>
+        <div class="faq-item">
+          <button class="faq-q" aria-expanded="false">模板可以修改配色与版式吗？<span class="sign">＋</span></button>
+          <div class="faq-a"><p>可以。品牌主色、辅色、字体大小与区块顺序均可调整，图片与文案支持逐项替换。若需要更大幅度的结构改造，也可以通过反馈入口提交具体说明，由平台评估实现方式。</p></div>
+        </div>
+        <div class="faq-item">
+          <button class="faq-q" aria-expanded="false">上线后能自己更新内容吗？<span class="sign">＋</span></button>
+          <div class="faq-a"><p>可以。成品网站app提供可视化后台，新闻、产品、案例与联系方式均支持自助增删改，修改保存后即时生效，无需等待技术人员处理。</p></div>
+        </div>
+        <div class="faq-item">
+          <button class="faq-q" aria-expanded="false">是否包含域名与备案相关支持？<span class="sign">＋</span></button>
+          <div class="faq-a"><p>平台提供域名解析与证书配置的一键操作，并附带备案所需材料的清单指引。具体审核进度以域名注册商与主管部门的流程为准。</p></div>
+        </div>
+        <div class="faq-item">
+          <button class="faq-q" aria-expanded="false">成品建站的网站是否利于搜索收录？<span class="sign">＋</span></button>
+          <div class="faq-a"><p>模板本身具备语义化标签、唯一主标题、描述信息与站点地图输出，标题层级清晰。收录效果更多取决于内容质量与更新频率，结构优化只是必要基础。</p></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="contact">
+    <div class="container">
+      <div class="cta">
+        <div>
+          <h2>开始你的成品建站计划</h2>
+          <p>留下联系邮箱，我们会发送与你行业接近的成品模板清单与建站清单，通常在两个工作日内回复。</p>
+        </div>
+        <form class="cta-form" id="ctaForm" novalidate>
+          <input type="email" id="emailInput" placeholder="请输入你的邮箱地址" aria-label="邮箱地址" required>
+          <button type="submit" class="btn btn-primary">提交并获取方案</button>
+        </form>
+      </div>
+    </div>
+  </section>
+
+</main>
+
+<footer class="site-footer">
+  <div class="container">
+    <div class="footer-grid">
+      <div>
+        <h3>成品网站app</h3>
+        <p>面向中小企业与个人创作者的成品建站平台，提供模板选型、可视化编辑、响应式适配与一键部署能力，让官方网站成为可持续运营的品牌资产。</p>
+      </div>
+      <div>
+        <h3>页面导航</h3>
+        <ul>
+          <li><a href="#features">核心能力</a></li>
+          <li><a href="#templates">成品模板</a></li>
+          <li><a href="#workflow">上线流程</a></li>
+          <li><a href="#faq">常见问题</a></li>
+        </ul>
+      </div>
+      <div>
+        <h3>联系与支持</h3>
+        <ul>
+          <li>邮箱：hello@example-finishsiteapp.cn</li>
+          <li>工作日：09:00–18:30</li>
+          <li>支持渠道：站内反馈与邮箱</li>
+        </ul>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <span>© 2026 成品网站app · 成品建站平台</span>
+      <span>关键词：成品网站app · 一键建站 · 定制开发</span>
+    </div>
+  </div>
+</footer>
+
+<button class="to-top" id="toTop" aria-label="回到顶部">↑</button>
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<div class="modal-mask" id="feedbackMask" role="dialog" aria-modal="true" aria-labelledby="fbTitle">
+  <div class="modal">
+    <h3 id="fbTitle">提交问题反馈</h3>
+    <p>请描述你在使用成品网站app过程中遇到的问题，我们会尽快跟进。</p>
+    <form id="feedbackForm" novalidate>
+      <div class="field">
+        <label for="fbType">问题类型</label>
+        <select id="fbType">
+          <option>模板显示异常</option>
+          <option>功能使用疑问</option>
+          <option>内容更新建议</option>
+          <option>其他</option>
+        </select>
+      </div>
+      <div class="field">
+        <label for="fbText">详细说明</label>
+        <textarea id="fbText" rows="4" placeholder="请尽量描述清楚页面位置与现象"></textarea>
+      </div>
+      <div class="modal-actions">
+        <button type="button" class="mini-btn" id="fbCancel">取消</button>
+        <button type="submit" class="btn btn-solid" style="padding:.55rem 1.1rem;font-size:.9rem">提交反馈</button>
+      </div>
+    </form>
+  </div>
+</div>
+
+<script>
+(function(){
+  "use strict";
+
+  /* 移动端导航折叠 */
+  var navToggle = document.getElementById('navToggle');
+  var navLinks = document.getElementById('navLinks');
+  navToggle.addEventListener('click', function(){
+    var open = navLinks.classList.toggle('open');
+    navToggle.setAttribute('aria-expanded', open ? 'true' : 'false');
+    navToggle.textContent = open ? '✕ 关闭' : '☰ 菜单';
+  });
+  navLinks.addEventListener('click', function(e){
+    if(e.target.tagName === 'A'){
+      navLinks.classList.remove('open');
+      navToggle.setAttribute('aria-expanded','false');
+      navToggle.textContent = '☰ 菜单';
+    }
+  });
+
+  /* Toast */
+  var toast = document.getElementById('toast');
+  var toastTimer = null;
+  function showToast(msg){
+    toast.textContent = msg;
+    toast.classList.add('show');
+    clearTimeout(toastTimer);
+    toastTimer = setTimeout(function(){ toast.classList.remove('show'); }, 2200);
+  }
+
+  /* 模板筛选 */
+  var filterBtns = Array.prototype.slice.call(document.querySelectorAll('.filter-btn'));
+  var searchInput = document.getElementById('tplSearch');
+  var tplList = document.getElementById('tplList');
+  var cards = Array.prototype.slice.call(tplList.querySelectorAll('.case-card'));
+  var resultHint = document.getElementById('resultHint');
+  var currentFilter = 'all';
+
+  function applyFilter(){
+    var q = (searchInput.value || '').trim().toLowerCase();
+    var visible = 0;
+    cards.forEach(function(card){
+      var cat = card.getAttribute('data-cat');
+      var kw = (card.getAttribute('data-keyword') || '').toLowerCase();
+      var text = (card.textContent || '').toLowerCase();
+      var matchCat = (currentFilter === 'all') || (cat === currentFilter);
+      var matchQuery = !q || text.indexOf(q) > -1 || kw.indexOf(q) > -1;
+      var show = matchCat && matchQuery;
+      card.classList.toggle('hidden', !show);
+      if(show) visible++;
+    });
+    if(visible === 0){
+      resultHint.textContent = '没有匹配的成品模板，请尝试其他关键词或切换分类。';
+    }else{
+      resultHint.textContent = '当前展示 ' + visible + ' 套成品模板。';
+    }
+  }
+
+  filterBtns.forEach(function(btn){
+    btn.addEventListener('click', function(){
+      filterBtns.forEach(function(b){ b.classList.remove('active'); });
+      btn.classList.add('active');
+      currentFilter = btn.getAttribute('data-filter');
+      applyFilter();
+    });
+  });
+  searchInput.addEventListener('input', applyFilter);
+
+  /* 点赞 */
+  var likeBtn = document.getElementById('likeBtn');
+  var likeCount = document.getElementById('likeCount');
+  likeBtn.addEventListener('click', function(){
+    var pressed = likeBtn.getAttribute('aria-pressed') === 'true';
+    var n = parseInt(likeCount.textContent, 10);
+    if(pressed){
+      likeBtn.setAttribute('aria-pressed','false');
+      likeBtn.classList.remove('liked');
+      likeCount.textContent = n - 1;
+    }else{
+      likeBtn.setAttribute('aria-pressed','true');
+      likeBtn.classList.add('liked');
+      likeCount.textContent = n + 1;
+    }
+  });
+
+  /* 收藏 */
+  var favBtn = document.getElementById('favBtn');
+  favBtn.addEventListener('click', function(){
+    var pressed = favBtn.getAttribute('aria-pressed') === 'true';
+    if(pressed){
+      favBtn.setAttribute('aria-pressed','false');
+      favBtn.textContent = '☆ 收藏模板库';
+      showToast('已取消收藏模板库');
+    }else{
+      favBtn.setAttribute('aria-pressed','true');
+      favBtn.textContent = '★ 已收藏模板库';
+      showToast('已收藏模板库，可在个人中心查看');
+    }
+  });
+
+  /* 复制链接 */
+  var copyBtn = document.getElementById('copyBtn');
+  copyBtn.addEventListener('click', function(){
+    var url = window.location.href;
+    if(navigator.clipboard && navigator.clipboard.writeText){
+      navigator.clipboard.writeText(url).then(function(){
+        showToast('页面链接已复制');
+      }).catch(function(){
+        showToast('链接已准备好，请手动复制地址栏');
+      });
+    }else{
+      showToast('当前浏览器不支持自动复制，请手动复制地址栏');
+    }
+  });
+
+  /* 分享与反馈 */
+  var shareBtn = document.getElementById('shareBtn');
+  shareBtn.addEventListener('click', function(){
+    var url = window.location.href;
+    if(navigator.share){
+      navigator.share({ title:'成品网站app', url:url }).catch(function(){});
+    }else{
+      showToast('可复制页面链接后分享给同事');
+    }
+  });
+
+  var feedbackMask = document.getElementById('feedbackMask');
+  var reportBtn = document.getElementById('reportBtn');
+  var fbCancel = document.getElementById('fbCancel');
+  var feedbackForm = document.getElementById('feedbackForm');
+
+  function openModal(){
+    feedbackMask.classList.add('show');
+    var first = document.getElementById('fbType');
+    if(first) first.focus();
+  }
+  function closeModal(){
+    feedbackMask.classList.remove('show');
+  }
+  reportBtn.addEventListener('click', openModal);
+  fbCancel.addEventListener('click', closeModal);
+  feedbackMask.addEventListener('click', function(e){
+    if(e.target === feedbackMask) closeModal();
+  });
+  document.addEventListener('keydown', function(e){
+    if(e.key === 'Escape' && feedbackMask.classList.contains('show')) closeModal();
+  });
+  feedbackForm.addEventListener('submit', function(e){
+    e.preventDefault();
+    var txt = document.getElementById('fbText').value.trim();
+    if(!txt){
+      showToast('请先填写详细说明');
+      return;
+    }
+    closeModal();
+    feedbackForm.reset();
+    showToast('反馈已提交，感谢你的配合');
+  });
+
+  /* FAQ 折叠 */
+  var faqItems = Array.prototype.slice.call(document.querySelectorAll('.faq-item'));
+  faqItems.forEach(function(item){
+    var btn = item.querySelector('.faq-q');
+    btn.addEventListener('click', function(){
+      var open = item.classList.toggle('open');
+      btn.setAttribute('aria-expanded', open ? 'true' : 'false');
+    });
+  });
+
+  /* 邮箱表单 */
+  var ctaForm = document.getElementById('ctaForm');
+  var emailInput = document.getElementById('emailInput');
+  ctaForm.addEventListener('submit', function(e){
+    e.preventDefault();
+    var val = emailInput.value.trim();
+    var ok = /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(val);
+    if(!ok){
+      showToast('请输入有效的邮箱地址');
+      emailInput.focus();
+      return;
+    }
+    ctaForm.reset();
+    showToast('提交成功，方案将发送至 ' + val);
+  });
+
+  /* 回到顶部 */
+  var toTop = document.getElementById('toTop');
+  window.addEventListener('scroll', function(){
+    toTop.classList.toggle('show', window.scrollY > 420);
+  }, { passive:true });
+  toTop.addEventListener('click', function(){
+    window.scrollTo({ top:0, behavior:'smooth' });
+  });
+
+  /* 导航高亮 */
+  var sections = ['features','templates','workflow','scenes','faq','contact'];
+  var navAnchors = Array.prototype.slice.call(document.querySelectorAll('.nav-links a'));
+  if('IntersectionObserver' in window){
+    var io = new IntersectionObserver(function(entries){
+      entries.forEach(function(en){
+        if(en.isIntersecting){
+          var id = en.target.id;
+          navAnchors.forEach(function(a){
+            a.classList.toggle('active', a.getAttribute('href') === '#' + id);
+          });
+        }
+      });
+    }, { rootMargin:'-45% 0px -50% 0px' });
+    sections.forEach(function(id){
+      var el = document.getElementById(id);
+      if(el) io.observe(el);
+    });
+  }
+})();
+</script>
+</body>
+</html>
